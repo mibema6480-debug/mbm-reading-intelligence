@@ -12,6 +12,7 @@ Inlines docs/css/styles.css, docs/js/store.js, docs/js/app.js and docs/data/*.js
 import argparse
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -47,6 +48,10 @@ def main():
         '<script src="js/store.js"></script>': "<script>window.MBM_EMBEDDED_DATA=" + payload + ";</script>\n<script>\n" + store + "\n</script>",
         '<script src="js/app.js"></script>': "<script>\n" + app + "\n</script>",
     }
+    # The installable-app tags (manifest, icons) only work on the website, not in a standalone file.
+    html, n = re.subn(r"\n?[ \t]*<!-- PWA -->.*?<!-- /PWA -->", "", html, flags=re.S)
+    if n != 1:
+        raise SystemExit("Expected exactly one <!-- PWA --> block in index.html")
     for old, new in replacements.items():
         if html.count(old) != 1:
             raise SystemExit(f"Expected exactly one occurrence of: {old}")

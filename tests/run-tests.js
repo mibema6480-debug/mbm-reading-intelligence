@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const DOCS = path.join(__dirname, '..', 'docs');
 const SINGLE = path.join(__dirname, '..', 'dist', 'MBM_Reading_Intelligence.html');
 const testSingle = process.argv.includes('--single');
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
 
 let fails = 0, passes = 0;
 const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAIL ' + msg); } };
@@ -147,6 +147,53 @@ async function blockedPopupFallback(browser, url) {
   await ctx.close();
 }
 
+async function installableApp(browser, url) {
+  // Manifest + icons for "Add to Home Screen", and the service worker keeps the app usable offline.
+  console.log('\n=== installable app (PWA)');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  await page.waitForSelector('#articles .article');
+
+  const manifestHref = await page.getAttribute('link[rel="manifest"]', 'href');
+  const manifest = await page.evaluate(async (h) => (await fetch(h)).json(), manifestHref);
+  ok(manifest.name === 'MBM Reading Intelligence' && manifest.short_name && manifest.display === 'standalone' && manifest.start_url, 'manifest is valid');
+  for (const icon of manifest.icons) {
+    const size = await page.evaluate((src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth + 'x' + i.naturalHeight); i.onerror = () => res('missing'); i.src = src; }), icon.src);
+    ok(size === icon.sizes, `icon ${icon.src} is ${icon.sizes}`);
+  }
+  const touch = await page.getAttribute('link[rel="apple-touch-icon"]', 'href');
+  ok((await page.evaluate(async (h) => (await fetch(h)).ok, touch)), 'iPhone home screen icon exists');
+
+  const controlled = await page.evaluate(() => Promise.race([
+    navigator.serviceWorker.ready.then(() => navigator.serviceWorker.controller || new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }))).then(() => true),
+    new Promise((r) => setTimeout(() => r(false), 8000)),
+  ]));
+  ok(controlled, 'service worker controls the page');
+
+  // Save a note online, then reload without a connection.
+  const id = await page.locator('#articles [data-id]').first().getAttribute('data-id');
+  await page.locator(`#articles [data-id="${id}"]`).click();
+  await page.fill('#notes', 'Offline test note');
+  await page.click('#save');
+  await page.waitForTimeout(200);
+  await ctx.setOffline(true);
+  await page.reload().catch(() => {});
+  await page.waitForSelector('#articles .article', { timeout: 8000 }).catch(() => {});
+  const library = JSON.parse(fs.readFileSync(path.join(DOCS, 'data', 'library.json'), 'utf8'));
+  ok((await page.locator('#articles .article').count()) === Object.keys(library).length, 'library opens offline');
+  ok((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(247, 244, 238)', 'styles load offline');
+  await page.locator(`#articles [data-id="${id}"]`).click();
+  ok((await page.inputValue('#notes')) === 'Offline test note', 'notes available offline');
+  await page.click('#watchTab');
+  ok((await page.locator('#watchPane .media-card').count()) > 0, 'Watch works offline');
+  ok(errors.length === 0, 'no JavaScript errors (PWA): ' + errors.join(' | '));
+  await ctx.close();
+}
+
 (async () => {
   const server = await serve();
   const url = `http://127.0.0.1:${server.address().port}/`;
@@ -154,6 +201,7 @@ async function blockedPopupFallback(browser, url) {
   try {
     for (const vp of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) await suite(browser, url, 'site', vp);
     await blockedPopupFallback(browser, url);
+    await installableApp(browser, url);
     if (testSingle) {
       if (!fs.existsSync(SINGLE)) throw new Error('Run: python3 tools/build_single_file.py');
       await suite(browser, 'file://' + SINGLE, 'single file', { width: 390, height: 844 });
