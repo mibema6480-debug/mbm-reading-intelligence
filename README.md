@@ -14,7 +14,7 @@ Live site (after GitHub Pages is enabled): `https://<github-user>.github.io/mbm-
 ```
 docs/                 ← the website (GitHub Pages serves this folder)
   index.html          markup
-  css/styles.css      styles (see "Known technical debt")
+  css/styles.css      styles: one stylesheet, design tokens as CSS variables in :root
   js/store.js         data layer: loads data/*.json, saves progress in localStorage, backup/restore
   js/app.js           UI logic (Read / Watch / Listen, collections, links, dialogs)
   data/collections.json
@@ -67,9 +67,9 @@ npm run test:single              # also builds and tests dist/MBM_Reading_Intell
 - V4.x: Claude-hosted private page with database; collections; fixed top-pick links.
 - V5.x: standalone single HTML; link fallback dialog; design iterations; V5.3 uses the Canva font-pairing guide (Source Serif 4 + Source Sans 3, one accent color).
 - V6.0: this repository — code split into files, data in JSON, tests, single-file build.
+- V6.1: stylesheet consolidated (no override layers, CSS variables); look unchanged, verified by pixel-identical screenshots.
 
 ## Known technical debt
 
-- `css/styles.css` contains stacked override layers from V5 → V5.3 (many `!important`). Consolidate into one clean stylesheet with CSS variables, keeping the V5.3 look identical (compare screenshots before/after).
 - `store.js` mimics the earlier Claude database interface (`collection().onSnapshot`, `doc().update`); it can be simplified together with `app.js`.
 - Possible next steps: installable PWA (manifest + service worker), data-validation script for new collections.
