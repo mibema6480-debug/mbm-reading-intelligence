@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MBM Reading Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2a4a">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+<div class="shell">
+  <aside aria-label="Main navigation">
+    <div class="brand">MBM<br>Reading Intelligence<small>Your personal knowledge hub</small></div>
+    <div class="nav"><button type="button" class="active" data-target="top"><span>◫</span> Overview</button><button type="button" data-target="library"><span>▤</span> My Library</button><button type="button" data-target="recommended"><span>✦</span> Recommended</button></div>
+    <div class="aside-foot"><strong>READING · V6.0</strong>Saved in this browser<br>Full articles open at their source.</div>
+  </aside>
+  <div class="main" id="top">
+    <div class="topbar"><div><span class="eyebrow">Personal reading workspace</span><h1>MBM Reading Intelligence</h1></div><div class="top-actions"><div class="privacy" id="syncState">V6.0</div><button type="button" class="focus-toggle" id="focusToggle" aria-pressed="false">Enter Focus</button></div></div>
+    <div class="content">
+      <div class="hero"><div><div class="label">MBM</div><h2>Read. Watch. Listen.</h2><p>Your quiet space for reading, thoughtful videos, and music to accompany the moment.</p></div><div class="brand-shape">✧</div></div>
+      <div class="collection-bar"><label for="collectionSelect">Collection</label><select id="collectionSelect" aria-label="Reading collection"><option>Loading…</option></select><span class="muted" id="collectionNote"></span></div>
+      <div class="metrics" id="metrics" aria-label="Reading statistics"><div class="metric"><div class="value">—</div><div class="label">Loading library…</div></div></div>
+      <div class="section-head" id="recommended"><h2>Top picks</h2><p>Ranked by professional relevance</p></div><div class="recommendations" id="recommendations"><div class="empty">Loading recommendations…</div></div>
+      <div class="workspace-tabs" role="tablist" aria-label="Reading workspace"><button role="tab" aria-selected="true" aria-controls="readPane" id="readTab" data-view="read">Read</button><button role="tab" aria-selected="false" aria-controls="watchPane" id="watchTab" data-view="watch">Watch</button><button role="tab" aria-selected="false" aria-controls="listenPane" id="listenTab" data-view="listen">Listen</button></div><div id="readPane" role="tabpanel" aria-labelledby="readTab"><div class="section-head" id="library"><h2>Library</h2><p id="count">Article catalog</p></div>
+      <div class="columns">
+        <section class="panel catalog-panel" aria-label="Article catalog">
+          <div class="tabs" role="tablist"><button type="button" class="active" data-tab="all">All Articles</button><button type="button" data-tab="unread">To Read</button><button type="button" data-tab="favorites">Favorites</button></div>
+          <div class="filters"><input id="search" type="search" placeholder="Search titles, summaries, or topics" aria-label="Search articles"><select id="category" aria-label="Filter by topic"><option value="">All topics</option></select><select id="status" aria-label="Filter by reading status"><option value="">All statuses</option><option>To Read</option><option>Reading</option><option>Finished</option></select><select id="sort" aria-label="Sort articles"><option value="score">Highest relevance</option><option value="recent">Newest first</option><option value="title">Title A–Z</option><option value="rating">My ratings</option></select></div>
+          <div id="articles" aria-live="polite"><div class="empty">Loading articles…</div></div>
+        </section>
+        <section class="panel detail" id="detail" aria-label="Selected article details"><h2>Article details</h2><p class="muted">Choose an article to view its summary and save your progress.</p></section>
+      </div>
+      </div><section id="watchPane" role="tabpanel" aria-labelledby="watchTab" hidden></section><section id="listenPane" role="tabpanel" aria-labelledby="listenTab" hidden></section><section class="discovery" id="backup" aria-label="Backup"><h3>Backup</h3><form onsubmit="return false"><div class="buttonrow"><button type="button" class="primary" id="exportBackup">Download</button><label class="outline" for="importBackup" style="cursor:pointer">Restore</label><input type="file" id="importBackup" accept=".json,application/json" hidden></div></form><p class="notice" id="backupStatus" aria-live="polite">Progress is saved on this device.</p></section><p class="footer">Full articles open at their source.</p>
+    </div>
+  </div>
+</div>
+<dialog id="linkDialog" aria-labelledby="linkTitle"><h2 id="linkTitle" style="margin-top:0">Open link</h2><p class="muted" style="margin:0 0 6px">This viewer blocked the new tab. Copy the link and paste it in your browser.</p><p id="linkUrl" style="overflow-wrap:anywhere;font-size:15px;background:#f3eeff;border-radius:12px;padding:12px;user-select:all"></p><div class="buttonrow"><button type="button" class="primary" id="copyLink">Copy link</button><a class="outline" id="linkTop" target="_top" rel="noopener noreferrer">Open here</a><button type="button" class="outline" id="closeLink">Close</button></div><p class="notice" id="copyStatus" aria-live="polite"></p></dialog>
+<dialog id="newsletterDialog" aria-labelledby="newsletterTitle"><div class="newsletter-bar"><span class="media-kicker">Original HBR newsletter</span><button type="button" class="outline" id="closeNewsletter">Close newsletter</button></div><h2 id="newsletterTitle"></h2><p id="newsletterDate" class="muted"></p><p class="notice">Saved copy · simplified text</p><div id="newsletterText"></div></dialog>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+// End-to-end tests for MBM Reading Intelligence (headless Chromium via Playwright).
+// Usage:  npm test                 (serves docs/ on a local port and runs every check)
+//         npm run test:single      (also tests dist/MBM_Reading_Intelligence.html via file://)
+// Env:    CHROME_PATH=/path/to/chrome  to use an installed Chrome instead of Playwright's Chromium.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const DOCS = path.join(__dirname, '..', 'docs');
+const SINGLE = path.join(__dirname, '..', 'dist', 'MBM_Reading_Intelligence.html');
+const testSingle = process.argv.includes('--single');
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' };
+
+let fails = 0, passes = 0;
+const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAIL ' + msg); } };
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    const p = decodeURIComponent(req.url.split('?')[0]);
+    const file = path.join(DOCS, p === '/' ? 'index.html' : p);
+    if (!file.startsWith(DOCS) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
+}
+
+async function suite(browser, url, label, viewport) {
+  console.log(`\n=== ${label} · ${viewport.width}px`);
+  const ctx = await browser.newContext({ viewport, acceptDownloads: true });
+  const external = [];
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => { external.push(r.request().url()); r.abort(); });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await page.goto(url);
+  await page.waitForSelector('#articles .article', { timeout: 8000 });
+
+  const library = JSON.parse(fs.readFileSync(path.join(DOCS, 'data', 'library.json'), 'utf8'));
+  const ids = Object.keys(library).sort();
+  ok((await page.locator('#articles .article').count()) === ids.length, `library shows ${ids.length} articles`);
+  ok((await page.locator('#articles [data-id]').first().getAttribute('data-id')) === ids.slice().sort((a, b) => library[b].score - library[a].score)[0], 'sorted by relevance');
+  ok((await page.locator('.rec').count()) === 3, '3 top picks');
+
+  const popupOpens = async (selector, expectPrefix, name) => {
+    const n = external.length;
+    const [pop] = await Promise.all([page.waitForEvent('popup', { timeout: 3000 }).catch(() => null), page.click(selector)]);
+    await page.waitForTimeout(250);
+    const hit = external.slice(n).find((u) => u.startsWith(expectPrefix));
+    ok(pop && hit, `${name} opens ${expectPrefix}`);
+    if (pop) await pop.close();
+  };
+
+  // Links: top picks, every library card, detail, YouTube, Tidal
+  await popupOpens('.rec .rec-link', 'https://hbr.org/', 'top pick link');
+  ok((await page.locator('#articles .art-link').count()) === ids.length, 'every library card has a real link');
+  await popupOpens(`#articles .article:has([data-id="${ids[ids.length - 1]}"]) .art-link`, 'https://hbr.org/', 'last library card link');
+  await page.locator(`#articles [data-id="${ids[1]}"]`).click();
+  ok((await page.textContent('#detail h2')).includes(library[ids[1]].title.slice(0, 20)), 'card selects article');
+  await popupOpens('#detail a.primary', 'https://hbr.org/', 'detail link');
+
+  // Top pick card body switches to Read and reveals details
+  await page.click('#watchTab');
+  await page.locator('.rec .rec-open').nth(1).click();
+  await page.waitForTimeout(500);
+  ok(!(await page.evaluate(() => document.getElementById('readPane').hidden)), 'top pick switches to Read');
+
+  // Save + persistence
+  const target = ids[3];
+  await page.locator(`#articles [data-id="${target}"]`).click();
+  await page.selectOption('#readingStatus', 'Reading');
+  await page.selectOption('#rating', '4');
+  await page.fill('#notes', 'Persistent test note');
+  await page.click('#save');
+  await page.waitForTimeout(200);
+  ok((await page.textContent('#saveMessage')).includes('Saved'), 'save message');
+  await page.reload();
+  await page.waitForSelector('#articles .article');
+  await page.locator(`#articles [data-id="${target}"]`).click();
+  ok((await page.inputValue('#notes')) === 'Persistent test note' && (await page.inputValue('#readingStatus')) === 'Reading' && (await page.inputValue('#rating')) === '4', 'progress persists after reload');
+
+  // Unsaved draft survives switching tabs/articles
+  await page.fill('#notes', 'Draft only');
+  await page.click('#watchTab'); await page.click('#readTab');
+  await page.locator(`#articles [data-id="${ids[0]}"]`).click();
+  await page.locator(`#articles [data-id="${target}"]`).click();
+  ok((await page.inputValue('#notes')) === 'Draft only', 'unsaved draft retained');
+
+  // Backup export / restore into a fresh browser profile
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#exportBackup')]);
+  const backupPath = await dl.path();
+  ok(JSON.parse(fs.readFileSync(backupPath, 'utf8')).progress[target].notes === 'Persistent test note', 'backup contains saved note');
+  const ctx2 = await browser.newContext({ viewport });
+  await ctx2.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  const p2 = await ctx2.newPage();
+  p2.on('pageerror', (e) => errors.push(e.message));
+  await p2.goto(url);
+  await p2.waitForSelector('#articles .article');
+  await p2.setInputFiles('#importBackup', backupPath);
+  await p2.waitForTimeout(300);
+  await p2.locator(`#articles [data-id="${target}"]`).click();
+  ok((await p2.inputValue('#notes')) === 'Persistent test note', 'backup restores on another device');
+  await p2.setInputFiles('#importBackup', { name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"x":1}') });
+  await p2.waitForTimeout(300);
+  ok((await p2.textContent('#backupStatus')).includes('Could not restore'), 'invalid backup rejected');
+  await ctx2.close();
+
+  // Watch / Listen discovery
+  await page.click('#watchTab');
+  const q0 = await page.inputValue('#watchQuery');
+  ok(q0.length > 0, 'watch query prefilled');
+  await page.click('#watchNext');
+  ok((await page.inputValue('#watchQuery')) !== q0, 'try another idea (watch)');
+  await popupOpens('#watchGo', 'https://www.youtube.com/results?search_query=', 'YouTube search');
+  await page.fill('#watchQuery', '   ');
+  const before = external.length;
+  await page.click('#watchGo', { force: true });
+  await page.waitForTimeout(250);
+  ok(external.length === before, 'empty search blocked');
+  await page.click('#listenTab');
+  ok((await page.inputValue('#listenQuery')).length > 0, 'listen query prefilled');
+  await popupOpens('#listenGo', 'https://tidal.com/search?q=', 'Tidal search');
+
+  // Focus mode + Escape
+  await page.click('#readTab');
+  await page.click('#focusToggle');
+  ok(await page.evaluate(() => document.body.classList.contains('focus')), 'focus on');
+  await page.keyboard.press('Escape');
+  ok(!(await page.evaluate(() => document.body.classList.contains('focus'))), 'escape exits focus');
+
+  ok(errors.length === 0, 'no JavaScript errors: ' + errors.join(' | '));
+  await ctx.close();
+}
+
+async function blockedPopupFallback(browser, url) {
+  // Simulates an in-app viewer that blocks new tabs: the link dialog must appear.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => { window.open = () => null; });
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  await page.goto(url);
+  await page.waitForSelector('.rec .rec-link');
+  await page.click('.rec .rec-link');
+  ok(await page.evaluate(() => document.getElementById('linkDialog').open), 'blocked new tab shows copy-link dialog');
+  await ctx.close();
+}
+
+(async () => {
+  const server = await serve();
+  const url = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
+  try {
+    for (const vp of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) await suite(browser, url, 'site', vp);
+    await blockedPopupFallback(browser, url);
+    if (testSingle) {
+      if (!fs.existsSync(SINGLE)) throw new Error('Run: python3 tools/build_single_file.py');
+      await suite(browser, 'file://' + SINGLE, 'single file', { width: 390, height: 844 });
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  console.log(`\n${passes} passed, ${fails} failed`);
+  process.exit(fails ? 1 : 0);
+})();

@@ -1,0 +1,15 @@
+{
+  "name": "mbm-reading-intelligence",
+  "version": "6.0.0",
+  "private": true,
+  "description": "Personal reading workspace: Read, Watch, Listen. Static site for GitHub Pages.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory docs",
+    "build:single": "python3 tools/build_single_file.py",
+    "test": "node tests/run-tests.js",
+    "test:single": "python3 tools/build_single_file.py && node tests/run-tests.js --single"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

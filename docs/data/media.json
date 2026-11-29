@@ -1,0 +1,136 @@
+{
+  "hbr-ai-leadership": {
+    "topics": {
+      "AI & Productivity": {
+        "watchIdeas": [
+          "AI productivity workflows HBR",
+          "Ethan Mollick AI work skills",
+          "generative AI critical thinking TED",
+          "AI collaboration human judgment"
+        ],
+        "videos": [
+          {
+            "title": "How AI Is Changing Strategy—and 4 Skills Leaders Need Next",
+            "creator": "Harvard Business Review · Ethan Mollick",
+            "url": "https://www.youtube.com/watch?v=9f3qnX6aiIE",
+            "why": "Consider how AI changes the design of work and the skills leaders need. Use this as a broader perspective alongside the selected article."
+          },
+          {
+            "title": "How to Stop AI from Killing Your Critical Thinking",
+            "creator": "TED · Advait Sarkar",
+            "url": "https://www.youtube.com/watch?v=3lPnN8omdPA",
+            "why": "A complementary perspective on preserving judgment and reflection when working with AI. Consider which decisions still need your own reasoning."
+          }
+        ]
+      },
+      "Leadership & Transformation": {
+        "watchIdeas": [
+          "AI transformation leadership HBR",
+          "Amy Edmondson psychological safety",
+          "leading organizational change TED",
+          "AI adoption cross functional teams"
+        ],
+        "videos": [
+          {
+            "title": "How AI Is Changing Strategy—and 4 Skills Leaders Need Next",
+            "creator": "Harvard Business Review · Ethan Mollick",
+            "url": "https://www.youtube.com/watch?v=9f3qnX6aiIE",
+            "why": "Consider how AI changes the design of work and the skills leaders need. Use this as a broader perspective alongside the selected article."
+          },
+          {
+            "title": "Building a psychologically safe workplace",
+            "creator": "TEDxHGSE · Amy Edmondson",
+            "url": "https://www.youtube.com/watch?v=LhoLuui9gX8",
+            "why": "Explore the team conditions that make speaking up and learning possible. Relate these ideas to change, collaboration, and developing people."
+          }
+        ]
+      },
+      "Risk & Critical Thinking": {
+        "watchIdeas": [
+          "AI critical thinking Advait Sarkar",
+          "AI decision making bias HBR",
+          "generative AI limitations research",
+          "critical thinking strategic decisions"
+        ],
+        "videos": [
+          {
+            "title": "How to Stop AI from Killing Your Critical Thinking",
+            "creator": "TED · Advait Sarkar",
+            "url": "https://www.youtube.com/watch?v=3lPnN8omdPA",
+            "why": "A complementary perspective on preserving judgment and reflection when working with AI. Consider which decisions still need your own reasoning."
+          }
+        ]
+      },
+      "Strategy & Markets": {
+        "watchIdeas": [
+          "AI strategy competitive advantage HBR",
+          "Ethan Mollick AI business strategy",
+          "AI hype business value",
+          "AI project management leadership"
+        ],
+        "videos": [
+          {
+            "title": "How AI Is Changing Strategy—and 4 Skills Leaders Need Next",
+            "creator": "Harvard Business Review · Ethan Mollick",
+            "url": "https://www.youtube.com/watch?v=9f3qnX6aiIE",
+            "why": "Consider how AI changes the design of work and the skills leaders need. Use this as a broader perspective alongside the selected article."
+          },
+          {
+            "title": "How to Stop AI from Killing Your Critical Thinking",
+            "creator": "TED · Advait Sarkar",
+            "url": "https://www.youtube.com/watch?v=3lPnN8omdPA",
+            "why": "A complementary perspective on preserving judgment and reflection when working with AI. Consider which decisions still need your own reasoning."
+          }
+        ]
+      },
+      "Talent & Future of Work": {
+        "watchIdeas": [
+          "AI future of work skills HBR",
+          "soft skills communication critical thinking",
+          "Amy Edmondson team learning",
+          "AI talent development leadership"
+        ],
+        "videos": [
+          {
+            "title": "How AI Is Changing Strategy—and 4 Skills Leaders Need Next",
+            "creator": "Harvard Business Review · Ethan Mollick",
+            "url": "https://www.youtube.com/watch?v=9f3qnX6aiIE",
+            "why": "Consider how AI changes the design of work and the skills leaders need. Use this as a broader perspective alongside the selected article."
+          },
+          {
+            "title": "Building a psychologically safe workplace",
+            "creator": "TEDxHGSE · Amy Edmondson",
+            "url": "https://www.youtube.com/watch?v=LhoLuui9gX8",
+            "why": "Explore the team conditions that make speaking up and learning possible. Relate these ideas to change, collaboration, and developing people."
+          }
+        ]
+      }
+    },
+    "listenIdeas": [
+      "ambient",
+      "solo piano",
+      "jazz instrumental",
+      "neoclassical",
+      "nature sounds",
+      "Brian Eno",
+      "Max Richter",
+      "Nils Frahm"
+    ],
+    "music": [
+      {
+        "title": "Ambient 1: Music For Airports",
+        "artist": "Brian Eno",
+        "mood": "Quiet reading",
+        "url": "https://tidal.com/album/1403576",
+        "why": "An ambient listening option for a low-key reading session. Try it softly, or choose silence if music distracts you."
+      },
+      {
+        "title": "From Sleep",
+        "artist": "Max Richter",
+        "mood": "Pause & reflect",
+        "url": "https://listen.tidal.com/browse/album/77611864",
+        "why": "A slower listening option for a pause after reading or time spent reflecting on your notes."
+      }
+    ]
+  }
+}
