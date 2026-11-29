@@ -7,13 +7,14 @@ A personal reading workspace with three modes — **Read**, **Watch**, **Listen*
 - **Listen:** curated Tidal albums plus an editable Tidal search.
 - **Collections:** content is grouped in collections (first one: *HBR · AI, Leadership & Work*, 12 articles). New collections are added as data, not code.
 
-Live site (after GitHub Pages is enabled): `https://<github-user>.github.io/mbm-reading-intelligence/`
+Live site: https://mibema6480-debug.github.io/mbm-reading-intelligence/ (GitHub Pages, `main` branch, `/docs` folder)
 
 ## Structure
 
 ```
 docs/                 ← the website (GitHub Pages serves this folder)
   index.html          markup
+  manifest.webmanifest, sw.js, icons/   installable app (PWA): home-screen icon + offline copy
   css/styles.css      styles: one stylesheet, design tokens as CSS variables in :root
   js/store.js         data layer: loads data/*.json, saves progress in localStorage, backup/restore
   js/app.js           UI logic (Read / Watch / Listen, collections, links, dialogs)
@@ -22,6 +23,7 @@ docs/                 ← the website (GitHub Pages serves this folder)
   data/media.json     per collection: topics → {watchIdeas, videos}, listenIdeas, music
 tests/run-tests.js    end-to-end tests (Playwright, headless Chromium)
 tools/build_single_file.py   builds one self-contained HTML file in dist/
+tools/make_icons.js          regenerates docs/icons/ (node tools/make_icons.js)
 ```
 
 ## Run, test, build
@@ -33,6 +35,13 @@ npm run serve                    # http://localhost:8080  (fetch() needs a serve
 npm test                         # site tests, desktop + mobile
 npm run test:single              # also builds and tests dist/MBM_Reading_Intelligence.html
 ```
+
+## Installable app (PWA)
+
+- iPhone: open the site in Safari → Share → **Add to Home Screen**. It opens full screen and works offline.
+- The home-screen app keeps its **own** saved progress, separate from Safari: move notes with **Backup → Download** in Safari, then **Backup → Restore** in the app.
+- `sw.js` serves files network-first (new articles appear as soon as they are published) and falls back to the saved copy offline. Bump `VERSION` in `sw.js` when adding or removing files listed in `SHELL`.
+- The single-file build drops the PWA tags (they only work on the website).
 
 ## Data model
 
@@ -67,9 +76,9 @@ npm run test:single              # also builds and tests dist/MBM_Reading_Intell
 - V4.x: Claude-hosted private page with database; collections; fixed top-pick links.
 - V5.x: standalone single HTML; link fallback dialog; design iterations; V5.3 uses the Canva font-pairing guide (Source Serif 4 + Source Sans 3, one accent color).
 - V6.0: this repository — code split into files, data in JSON, tests, single-file build.
-- V6.1: stylesheet consolidated (no override layers, CSS variables); look unchanged, verified by pixel-identical screenshots.
+- V6.1: stylesheet consolidated (no override layers, CSS variables; look unchanged, verified by pixel-identical screenshots); installable PWA with offline use.
 
 ## Known technical debt
 
 - `store.js` mimics the earlier Claude database interface (`collection().onSnapshot`, `doc().update`); it can be simplified together with `app.js`.
-- Possible next steps: installable PWA (manifest + service worker), data-validation script for new collections.
+- Possible next step: data-validation script for new collections.

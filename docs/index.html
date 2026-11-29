@@ -5,6 +5,15 @@
   <title>MBM Reading Intelligence</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b2a4a">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MBM Reading">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <!-- /PWA -->
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 
@@ -14,10 +23,10 @@
   <aside aria-label="Main navigation">
     <div class="brand">MBM<br>Reading Intelligence<small>Your personal knowledge hub</small></div>
     <div class="nav"><button type="button" class="active" data-target="top"><span>◫</span> Overview</button><button type="button" data-target="library"><span>▤</span> My Library</button><button type="button" data-target="recommended"><span>✦</span> Recommended</button></div>
-    <div class="aside-foot"><strong>READING · V6.0</strong>Saved in this browser<br>Full articles open at their source.</div>
+    <div class="aside-foot"><strong>READING · V6.1</strong>Saved in this browser<br>Full articles open at their source.</div>
   </aside>
   <div class="main" id="top">
-    <div class="topbar"><div><span class="eyebrow">Personal reading workspace</span><h1>MBM Reading Intelligence</h1></div><div class="top-actions"><div class="privacy" id="syncState">V6.0</div><button type="button" class="focus-toggle" id="focusToggle" aria-pressed="false">Enter Focus</button></div></div>
+    <div class="topbar"><div><span class="eyebrow">Personal reading workspace</span><h1>MBM Reading Intelligence</h1></div><div class="top-actions"><div class="privacy" id="syncState">V6.1</div><button type="button" class="focus-toggle" id="focusToggle" aria-pressed="false">Enter Focus</button></div></div>
     <div class="content">
       <div class="hero"><div><div class="label">MBM</div><h2>Read. Watch. Listen.</h2><p>Your quiet space for reading, thoughtful videos, and music to accompany the moment.</p></div><div class="brand-shape">✧</div></div>
       <div class="collection-bar"><label for="collectionSelect">Collection</label><select id="collectionSelect" aria-label="Reading collection"><option>Loading…</option></select><span class="muted" id="collectionNote"></span></div>
