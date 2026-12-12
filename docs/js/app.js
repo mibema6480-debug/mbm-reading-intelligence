@@ -130,3 +130,6 @@ $('copyLink').onclick=async()=>{const href=$('linkUrl').textContent;try{await na
 $('closeLink').onclick=()=>$('linkDialog').close();
 $('closeNewsletter').onclick=()=>$('newsletterDialog').close();
 load();
+
+// Installable app: offline copy via service worker (only on https or localhost; the single-file build skips it).
+if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(e=>console.warn('offline mode unavailable',e&&e.message))})}

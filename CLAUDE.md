@@ -23,7 +23,8 @@ A static site (no framework, no backend) served by GitHub Pages from `docs/`. Re
 - New collections: verify that every article URL exists and points to the specific article; YouTube links must be `watch?v=` videos; never invent URLs.
 - Keep it light: no frameworks or build steps unless MBM agrees.
 
-## Design (V5.3, based on Canva's font-pairing guide)
-- Fonts: Source Serif 4 for reading content and headlines; Source Sans 3 for interface (buttons, labels, metadata).
-- One accent color (`--accent: #d6336c`) on navy (`--navy: #1b2a4a`) and paper background (`--paper: #f7f4ee`); flat backgrounds, no images.
-- Minimal text; clear hierarchy by size and weight.
+## Design (V6.2, same look as MBM's "Morning Mining Digest")
+- Fonts: Source Serif 4 (600/700) for headlines and titles; IBM Plex Sans (400/600) for reading text and interface.
+- Sizes: body 16px/1.55; main title clamp(32px, 4.6vw, 50px); section and article titles clamp(24px, 3vw, 32px); list titles 19px; labels 13px.
+- Colors (tokens in docs/css/styles.css): paper #fff1ec, band/cards #ffe3dc, ink #1a1817, muted #5b524d, rules #e9c8bd, teal #0d7680 for links and actions, claret #990f3d for the point that matters. Dark theme: #1c1512 / #2a1f1a / #f3ebe6, teal #4fc1c9, claret #ff7a9c.
+- Shapes: 2px ink rules over sections, 1px rules between rows, 4px radius; flat backgrounds, no images. Minimal text.
