@@ -77,6 +77,7 @@ npm run test:single              # also builds and tests dist/MBM_Reading_Intell
 - V5.x: standalone single HTML; link fallback dialog; design iterations; V5.3 uses the Canva font-pairing guide (Source Serif 4 + Source Sans 3, one accent color).
 - V6.0: this repository — code split into files, data in JSON, tests, single-file build.
 - V6.1: stylesheet consolidated (no override layers, CSS variables; look unchanged, verified by pixel-identical screenshots); installable PWA with offline use.
+- V6.2: "Morning Mining Digest" look — same palette (pale pink #fff1ec, bands #ffe3dc, ink #1a1817, teal #0d7680, claret #990f3d), fonts (Source Serif 4 headings + IBM Plex Sans text) and sizes as MBM's daily digest; thin rules instead of boxes; automatic dark theme.
 
 ## Known technical debt
 

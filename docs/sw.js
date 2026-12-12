@@ -8,7 +8,7 @@
  *
  * Bump VERSION when files are added to or removed from SHELL.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'mbm-reading-' + VERSION;
 const FONTS = 'mbm-fonts-v1';
 const SHELL = [

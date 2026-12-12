@@ -185,7 +185,9 @@ async function installableApp(browser, url) {
   await page.waitForSelector('#articles .article', { timeout: 8000 }).catch(() => {});
   const library = JSON.parse(fs.readFileSync(path.join(DOCS, 'data', 'library.json'), 'utf8'));
   ok((await page.locator('#articles .article').count()) === Object.keys(library).length, 'library opens offline');
-  ok((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(247, 244, 238)', 'styles load offline');
+  const paperHex = fs.readFileSync(path.join(DOCS, 'css', 'styles.css'), 'utf8').match(/--paper:\s*#([0-9a-f]{6})/i)[1];
+  const paperRgb = `rgb(${parseInt(paperHex.slice(0, 2), 16)}, ${parseInt(paperHex.slice(2, 4), 16)}, ${parseInt(paperHex.slice(4, 6), 16)})`;
+  ok((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === paperRgb, 'styles load offline');
   await page.locator(`#articles [data-id="${id}"]`).click();
   ok((await page.inputValue('#notes')) === 'Offline test note', 'notes available offline');
   await page.click('#watchTab');
