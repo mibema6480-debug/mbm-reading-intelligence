@@ -47,6 +47,8 @@ def main():
         '<link rel="stylesheet" href="css/styles.css">': "<style>\n" + css + "\n</style>",
         '<script src="js/store.js"></script>': "<script>window.MBM_EMBEDDED_DATA=" + payload + ";</script>\n<script>\n" + store + "\n</script>",
         '<script src="js/app.js"></script>': "<script>\n" + app + "\n</script>",
+        # The recipe book is a separate page of the website.
+        'href="recetas/"': 'href="https://mibema6480-debug.github.io/mbm-reading-intelligence/recetas/"',
     }
     # The installable-app tags (manifest, icons) only work on the website, not in a standalone file.
     html, n = re.subn(r"\n?[ \t]*<!-- PWA -->.*?<!-- /PWA -->", "", html, flags=re.S)

@@ -44,6 +44,9 @@ async function suite(browser, url, label, viewport) {
   ok((await page.locator('#articles .article').count()) === ids.length, `library shows ${ids.length} articles`);
   ok((await page.locator('#articles [data-id]').first().getAttribute('data-id')) === ids.slice().sort((a, b) => library[b].score - library[a].score)[0], 'sorted by relevance');
   ok((await page.locator('.rec').count()) === 3, '3 top picks');
+  const recipesHref = await page.getAttribute('#recipesLink', 'href');
+  ok(label === 'site' ? recipesHref === 'recetas/' : recipesHref === 'https://mibema6480-debug.github.io/mbm-reading-intelligence/recetas/', 'sidebar links to the recipe book');
+  ok(await page.isVisible('#recipesLink'), 'recipe book link is visible');
 
   const popupOpens = async (selector, expectPrefix, name) => {
     const n = external.length;
@@ -221,6 +224,15 @@ async function recipes(browser, url, viewport) {
   await page.click('#detail [data-x="2"]');
   ok((await page.locator('#detail .ing li:not(.sub)').first().innerText()).trim() === '400 g de azúcar', '2x doubles the quantities');
   ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= viewport.width, 'no sideways scroll');
+  ok(!(await page.isVisible('#home')), 'no back link when opened directly (shared link)');
+  await page.goto(url);
+  await page.waitForSelector('#articles .article', { timeout: 8000 });
+  await page.click('#recipesLink');
+  await page.waitForSelector('#rows .row', { state: 'attached', timeout: 8000 });
+  ok(await page.isVisible('#home'), 'back link to the reading app when coming from it');
+  await page.click('#home');
+  await page.waitForSelector('#articles .article', { timeout: 8000 });
+  ok(true, 'back link returns to the reading app');
   ok(errors.length === 0, 'no JavaScript errors (recetas): ' + errors.join(' | '));
   await ctx.close();
 }
