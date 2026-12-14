@@ -21,6 +21,7 @@ docs/                 ← the website (GitHub Pages serves this folder)
   data/collections.json
   data/library.json   articles, keyed by id (e.g. HBR-001); each has "collection"
   data/media.json     per collection: topics → {watchIdeas, videos}, listenIdeas, music
+  recetas/index.html  recipe book (Spanish, self-contained page: data and code inline) → /recetas/
 tests/run-tests.js    end-to-end tests (Playwright, headless Chromium)
 tools/build_single_file.py   builds one self-contained HTML file in dist/
 tools/make_icons.js          regenerates docs/icons/ (node tools/make_icons.js)

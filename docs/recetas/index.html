@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetario de pastelería</title>
+<meta name="description" content="Recetario de pastelería: 16 recetas de cookies, queques y brownies.">
+<meta name="theme-color" content="#fff1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fff1ec,#1c1512);--card:light-dark(#ffe3dc,#2a1f1a);--field:light-dark(#fffaf8,#241b17);
+--ink:light-dark(#1a1817,#f3ebe6);--muted:light-dark(#5b524d,#b9aca4);--line:light-dark(#e9c8bd,#4a3a32);
+--teal:light-dark(#0d7680,#4fc1c9);--teal2:light-dark(#0a5f67,#7fd4da);--on:light-dark(#fff,#1c1512);
+--claret:light-dark(#990f3d,#ff7a9c);--pale:light-dark(#f7d3c9,#3a2a24);
+--serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
+.brand{font:700 21px/1.1 var(--serif);letter-spacing:-.5px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,28px) 70px}
+.hero{padding:8px 0 18px;border-bottom:2px solid var(--ink)}
+.label{color:var(--muted);font-size:14px}
+.hero h1{margin:6px 0 0;font-size:clamp(32px,4.6vw,50px);line-height:1.05}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.tile{display:block;padding:16px;border:0;border-radius:4px;background:var(--card);text-align:left}
+.tile .v{display:block;color:var(--teal);font:700 32px/1.1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+.tile .l{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:600}
+.tile.warn .v{color:var(--claret)}
+.tile[aria-pressed=true]{background:var(--ink)}
+.tile[aria-pressed=true] .v,.tile[aria-pressed=true] .l{color:var(--paper)}
+.find input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--field);font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:22px 0 0;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1}
+#count{margin:0;color:var(--muted);font-size:14px}
+.row{display:block;width:100%;padding:14px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left}
+.row:hover{background:color-mix(in srgb,var(--card) 55%,transparent)}
+.row[aria-current=true]{background:var(--card);box-shadow:inset 4px 0 0 var(--claret)}
+.row .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}
+.row .t{display:block;margin:4px 0 6px;font:700 19px/1.3 var(--serif)}
+.row .bot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:13px}
+.row .bot b{font-weight:400}
+.badge{display:inline-block;padding:3px 9px;border-radius:4px;background:var(--pale);color:var(--claret);font-size:13px;font-weight:600}
+.star{color:var(--claret)}
+.empty{margin:14px 0 0;padding:18px;border:1px dashed var(--line);border-radius:4px;color:var(--muted);font-size:15px}
+#detail{padding-top:22px}
+.kicker{color:var(--claret);font-size:13px;font-weight:600}
+#detail h2{margin:6px 0 12px;font-size:clamp(24px,3vw,32px);line-height:1.15}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.chip{padding:5px 10px;border-radius:4px;background:var(--card);font-size:14px}
+.sec{padding:16px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border:0}
+.sec h3{margin:0 0 8px;color:var(--claret);font:600 13px/1.4 var(--sans)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{min-width:54px;min-height:44px;padding:0 12px;border:0;background:transparent;font-weight:600}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.small{margin:10px 0 0;font-size:14px}
+.ing,.steps{margin:0;padding:0;list-style:none}
+.ing label,.steps label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ing li:last-child label,.steps li:last-child label{border:0}
+.ing input,.steps input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal)}
+.ing b{font-weight:600}
+.sub{padding:14px 0 2px;color:var(--muted);font-size:13px;font-weight:600}
+input:checked+span{color:var(--muted);text-decoration:line-through}
+.steps{counter-reset:s}
+.steps li{counter-increment:s}
+.steps span::before{content:counter(s) ". ";color:var(--claret);font-weight:600}
+.notes{margin:0;padding:4px 0 4px 16px;border-left:4px solid var(--claret);list-style:none}
+.notes li+li{margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.tm{margin-top:14px}
+.primary,.outline{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:4px;font-size:15px;font-weight:600;text-decoration:none}
+.primary{border:0;background:var(--teal);color:var(--on)}
+.primary:hover{background:var(--teal2)}
+.outline{border:1.5px solid var(--ink);background:transparent}
+.outline[aria-pressed=true]{border-color:var(--claret);color:var(--claret)}
+.back{display:none;margin-bottom:14px}
+.msg{min-height:20px;margin:10px 0 0;color:var(--teal);font-size:14px;font-weight:600}
+.foot{margin:32px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.timer{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--ink);background:var(--paper)}
+.timer[hidden]{display:none}
+.timer b{font:700 28px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.timer.done b{color:var(--claret)}
+body.timing{padding-bottom:90px}
+dialog{width:calc(100% - 28px);max-width:640px;padding:24px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(26,24,23,.55)}
+dialog h2{margin:0 0 6px;font-size:24px}
+dialog textarea{width:100%;margin:10px 0 14px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--field);font-size:15px}
+.cook .hero,.cook .tiles,.cook .find,.cook #list,.cook .foot{display:none}
+.cook .cols{display:block;max-width:780px;margin:0 auto}
+.cook #detail{font-size:18px}
+.cook .ing label,.cook .steps label{padding:13px 0}
+@media(min-width:901px){#detail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:6px}.cook #detail{position:static;max-height:none;overflow:visible}}
+@media(max-width:900px){.cols{display:block}.open .hero,.open .tiles,.open .find,.open #list{display:none}body:not(.open) #detail{display:none}.back{display:inline-flex}#detail{padding-top:4px}}
+@media(max-width:690px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:12px}.tile .v{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">MBM</div><button type="button" class="primary" id="cookBtn" aria-pressed="false">Modo cocina</button></header>
+<main class="wrap">
+  <div class="hero"><div class="label">Recetario · pastelería</div><h1>Cookies, queques y brownies</h1></div>
+  <div class="tiles" id="tiles" role="group" aria-label="Filtrar recetas"></div>
+  <div class="find"><input id="q" type="search" placeholder="Buscar receta o ingrediente" aria-label="Buscar recetas" autocomplete="off"></div>
+  <div class="cols">
+    <section id="list" aria-label="Lista de recetas"><div class="head"><h2 id="listTitle">Todas las recetas</h2><p id="count"></p></div><div id="rows" aria-live="polite"></div></section>
+    <section id="detail" aria-label="Receta"></section>
+  </div>
+  <p class="foot">Ortografía corregida; cantidades, temperaturas y tiempos como en el original. cda = cucharada · cdta = cucharadita. El texto original termina en «Para vers…»: falta lo que seguía.</p>
+</main>
+<div class="timer" id="timer" hidden role="status" aria-live="polite"><span id="tName"></span><b id="tLeft"></b><button type="button" class="outline" id="tStop">Detener</button></div>
+<dialog id="copyDlg" aria-labelledby="copyT"><h2 id="copyT">Copiar receta</h2><p class="muted" style="margin:0">No se pudo copiar automáticamente. Selecciona el texto y cópialo.</p><textarea id="copyTxt" readonly rows="12"></textarea><div class="btns"><button type="button" class="outline" id="copyClose">Cerrar</button></div></dialog>
+<script>
+{
+const R=[
+{id:'clasica',c:'Cookies',n:'Cookies clásicas con chip de chocolate',y:'{20} cookies',o:'180 °C · 10–12 min',rest:'Refrigerar toda la noche',t:[10,12],s:'ok',
+ing:['{250 g} de mantequilla fría','{100 g} de azúcar blanca','{100 g} de azúcar rubia','{100 g} de azúcar morena','{2|huevo|huevos}','Vainilla','{380 g} de harina','{5 g} de sal','{3 g} de polvos de hornear','{2 g} de bicarbonato','{250 g} de chocolate picado'],
+st:['En un bowl mezclar la harina, la sal, el bicarbonato y los polvos de hornear.','En la batidora cremar la mantequilla con los azúcares por 5 minutos.','Agregar los huevos de a uno y la vainilla. Mezclar.','Agregar los secos y el chocolate.','Bolear las cookies y refrigerar toda la noche.','Hornear a 180 °C por 10–12 minutos.'],notes:[]},
+{id:'frutos-secos',c:'Cookies',n:'Cookies con chip de chocolate y frutos secos',y:'{20} cookies',o:'180 °C · 10–12 min',rest:'Refrigerar toda la noche',t:[10,12],s:'ok',
+ing:['{225 g} de mantequilla fría','{200 g} de azúcar blanca','{150 g} de azúcar morena','{2|huevo|huevos}','Vainilla','{240 g} de harina blanca','{90 g} de harina integral','{3 g} de bicarbonato','{1 g} de nuez moscada','{7 g} de sal','{280 g} de chocolate picado','{60 g} de frutos secos'],
+st:['En un bowl mezclar las harinas, la sal, el bicarbonato y la nuez moscada.','En la batidora cremar la mantequilla con los azúcares por 5 minutos.','Agregar los huevos de a uno y la vainilla. Mezclar.','Agregar los secos, el chocolate y los frutos secos.','Bolear las cookies y refrigerar toda la noche.','Hornear a 180 °C por 10–12 minutos.'],notes:[]},
+{id:'almendras-canela',c:'Cookies',tag:'Receta cafetería',n:'Cookies de almendras y canela',y:'{12} cookies grandes de 60 g',s:'none',
+ing:['{180 g} de mantequilla','{100 g} de azúcar blanca','{100 g} de azúcar rubia','Vainilla','Canela','{80 g} de harina de almendras','{220 g} de harina blanca','{1|pizca|pizcas} de sal','{1 cda} de polvos de hornear','{0.5 cda} de bicarbonato','{70 ml} de leche','{180 g} de almendras picadas'],
+st:[],notes:['Faltan la preparación, la temperatura y el tiempo de horno.']},
+{id:'thaliao',c:'Cookies',tag:'Receta cafetería',n:'Cookies de chocolate Thaliao',y:'{15} cookies grandes de 60 g',s:'none',
+ing:['{250 g} de harina','{1 cda} de polvos de hornear','{0.5 cda} de bicarbonato','{0.5 cda} de sal','Vainilla','{1|huevo|huevos}','{150 g} de mantequilla','{170 g} de azúcar rubia','{100 g} de azúcar blanca','{170 g} de chocolate picado'],
+st:[],notes:['Faltan la preparación, la temperatura y el tiempo de horno.']},
+{id:'avellanas',c:'Cookies',n:'Cookies chocolate chip y avellanas Thaliao',y:'',s:'none',
+ing:['{250 g} de mantequilla sin sal, en cubos','{250 g} de azúcar rubia','{110 g} de azúcar blanca','{1|huevo grande|huevos grandes}','{350 g} de harina','{1.5} de bicarbonato','{1 cda} de polvos de hornear','{1|pizca|pizcas} de sal','{220 g} de chocolate picado','{100 g} de avellanas tostadas'],
+st:[],notes:['Faltan la preparación, la temperatura, el tiempo y el rendimiento.','Bicarbonato: dice «1 ½» sin unidad (¿cucharaditas?).']},
+{id:'amaretti',c:'Cookies',n:'Cookies de amaretti y frambuesas',y:'{20} cookies',o:'190 °C · 15 min',rest:'Sin reposo: hornear de inmediato',t:[15],s:'ok',
+ing:['{4|clara|claras} de huevo','{340 g} de azúcar','{340 g} de harina de almendras','{20 g} de frambuesas','Azúcar flor, para pasar las cookies','Esencia de almendras'],
+st:['Batir las claras a nieve por 8 minutos a velocidad 6.','Agregar el azúcar y remover con cuidado.','Agregar la harina de almendras, las frambuesas y la esencia.','Mezclar todo hasta que la mezcla quede seca.','Bolear las cookies y pasarlas por azúcar flor.','Hornear de inmediato a 190 °C por 15 minutos.'],notes:[]},
+{id:'pistacho',c:'Cookies',n:'Cookies de pistacho',y:'',o:'180 °C · 10 min',rest:'Refrigerar toda la noche',t:[10],s:'ok',
+ing:['{203 g} de mantequilla','{120 g} de azúcar morena','{120 g} de azúcar blanca','{1|huevo|huevos}','{203 g} de harina','{4 g} de polvos de hornear','{170 g} de pistachos','{170 g} de chocolate picado','Vainilla'],
+st:['En un bowl mezclar la harina, los polvos de hornear y la sal.','En la batidora cremar la mantequilla con los azúcares, repasando los bordes del bowl.','Agregar el huevo y la vainilla. Batir 1 minuto.','Agregar los secos, los pistachos y el chocolate.','Bolear las cookies y refrigerar toda la noche.','Hornear a 180 °C por 10 minutos.'],
+notes:['La preparación usa sal, pero la lista no dice cuánta.','El original se corta en «10 minu…»: se leyó como 10 minutos.','Sin rendimiento indicado.']},
+{id:'almendras-chocolate',c:'Cookies',n:'Cookies de almendras y chocolate',y:'{14} cookies grandes',s:'none',
+ing:['{200 g} de mantequilla','{120 g} de azúcar blanca','{60 g} de azúcar rubia','{60 g} de azúcar morena','{1|huevo|huevos}','{200 g} de harina','Nuez moscada','{4 g} de polvos de hornear','{100 g} de chocolate','{100 g} de almendras picadas'],
+st:[],notes:['Faltan la preparación, la temperatura y el tiempo de horno.']},
+{id:'caramelo',c:'Cookies',n:'Cookies de caramelo y chocolate',y:'',s:'cut',
+ing:['{175 g} de mantequilla tostada','{50 g} de azúcar morena','{125 g} de azúcar rubia','{125 g} de azúcar blanca','{2|huevo|huevos} ({116 g} en total)','Vainilla','{330 g} de harina','{2 g} de polvos de hornear','{1 g} de bicarbonato','{5 g} de sal','{250 g} de chocolate picado','{200 g} de azúcar para el caramelo'],
+st:['En una olla a fuego alto caramelizar el azúcar hasta alcanzar un color ámbar.','Verter el caramelo sobre un silpat y espolvorear sal…'],
+notes:['El original se corta en «espolvorear sal y de…»: faltan el resto del método, la temperatura, el tiempo y el rendimiento.']},
+{id:'yogurt-limon',c:'Queques',n:'Queque de yogurt con limón y frambuesas',y:'{1|molde grande de 30 cm|moldes grandes de 30 cm}',o:'180 °C · 45 min',t:[45],s:'ok',
+ing:['{250} de harina','{2 cda} de levadura seca','{1|pizca|pizcas} de sal','{275 g} de azúcar','{25 g} de harina de almendras','{120 g} de mantequilla salada','Ralladura de {2|limón|limones}','{115 g} de yogurt griego','{2|huevo|huevos}','{200 g} de frambuesas frescas (o {250 g} congeladas y descongeladas)'],
+st:['Precalentar el horno a 180 °C y forrar un molde.','Tamizar la harina y la sal en un bowl; agregar la levadura.','Añadir el azúcar, la harina de almendras y la mantequilla. Mezclar con la yema de los dedos hasta que tenga consistencia de pan rallado.','Añadir la ralladura de limón y el yogurt.','Batir los huevos y agregarlos a la mezcla.','Incorporar las frambuesas con cuidado.','Pasar la mezcla al molde y hornear 45 minutos.'],
+notes:['Harina: dice «250» sin unidad (¿gramos?).','«Levadura seca»: un queque sin tiempo de leudado suele llevar polvos de hornear; confirmar.']},
+{id:'manzana',c:'Queques',n:'Queque de manzana',y:'{1|molde de 30 cm|moldes de 30 cm}',o:'180 °C · 40–50 min',t:[40,50],s:'ok',
+ing:['{135 g} de mantequilla','{350 g} de azúcar','{80 g} de leche + jugo de limón (buttermilk)','{2 cdta} de polvos de hornear','{3|huevo|huevos}','{200 g} de harina sin polvos','Canela en polvo','{1|manzana roja rallada (Pink Lady)|manzanas rojas ralladas (Pink Lady)}','{1|manzana fileteada, para decorar|manzanas fileteadas, para decorar}'],
+st:['Encender el horno a 180 °C mientras se prepara todo lo demás.','Mezclar la leche con el jugo de limón y esperar 10 minutos a que se corte (buttermilk).','Cremar la mantequilla con el azúcar por 5 minutos.','Agregar la canela, el buttermilk y los huevos. Mezclar 2 minutos más.','Agregar la harina, los polvos de hornear y, por último, la manzana rallada.','Pasar todo a un molde forrado, disponer encima la manzana fileteada y espolvorear azúcar sobre ella.','Hornear a 180 °C por 40–50 minutos. Un palito introducido debe salir completamente seco.','Sacar del horno y dejar enfriar antes de comer.'],
+notes:['Tiempo: el título dice 60 minutos y la preparación 40–50.','Mantequilla: junto a «135 g» aparece «200». ¿Cambió la cantidad?','Harina: dice «200 gr tazas»; se dejó 200 g.']},
+{id:'brownies',c:'Brownies',n:'Brownies',y:'{16} porciones',o:'189 °C · 30 min',t:[30],s:'ok',
+ing:['{250 g} de chocolate','{250 g} de mantequilla','{280 g} de azúcar rubia','{4|huevo|huevos}','{120 g} de harina','{30 g} de cacao','{100 g} de frutos secos','{1|pizca|pizcas} de sal'],
+st:['Derretir a baño maría el chocolate con la mantequilla. Reservar.','En la batidora batir los huevos con el azúcar a punto crema.','Agregar la mezcla de chocolate, la harina, el cacao, la pizca de sal y los frutos secos.','Pasar a un molde y espolvorear un poco de sal encima.','Hornear a 189 °C por 30 minutos.'],
+notes:['Temperatura: dice 189°. ¿Error de tipeo por 180 °C?','Sin tamaño de molde indicado.']},
+{id:'marmoleado',c:'Queques',n:'Queque marmoleado',y:'',o:'165 °C · 50 min',t:[50],s:'ok',
+ing:['#Base','{200 g} de azúcar','{125 g} de crema líquida','{3|huevo|huevos}','{100 g} de mantequilla blanda','{2 g} de sal','{4 g} de levadura en polvo','{200 g} de yogurt natural','#Masa de vainilla','{105 g} de harina','#Masa de chocolate','{90 g} de harina','{25 g} de cacao'],
+st:['Derretir la mantequilla y dejar enfriar.','Batir los huevos con el azúcar hasta que queden espumosos.','Agregar la crema, la mantequilla derretida y la levadura. Mezclar.','Separar la mezcla en dos recipientes (225 g cada uno).','En uno, tamizar 90 g de harina con el cacao y mezclar: masa de chocolate.','En el otro, agregar 105 g de harina y mezclar: masa de vainilla.','Pasar cada masa a una manga y rellenar el molde alternando las mezclas.','Pasar un cuchillo para marmolear.','Hornear 50 minutos a 165 °C.'],
+notes:['Cacao: la lista dice 25 g y la preparación 15 g.','El yogurt (200 g) está en la lista pero no aparece en la preparación.','La lista pide mantequilla blanda; la preparación la derrite.','Sin rendimiento ni tamaño de molde.']},
+{id:'zanahoria',c:'Queques',tag:'Receta cafetería',n:'Queque de zanahoria',y:'{1|molde de 30 × 10 cm|moldes de 30 × 10 cm}',s:'none',
+ing:['{3|huevo|huevos}','{250 g} de azúcar','{70 g} de aceite','{70 g} de jugo de naranja','Vainilla','{300 g} de harina','{2} de polvos de hornear','{0.5} de bicarbonato','{0.5} de sal','{1|taza|tazas} de zanahoria rallada'],
+st:[],notes:['Faltan la preparación, la temperatura y el tiempo de horno.','Polvos de hornear, bicarbonato y sal sin unidad (¿cucharaditas?).']},
+{id:'vegano-platano',c:'Queques',tag:'Receta cafetería',n:'Queque vegano de plátano',y:'{1|molde de 30 × 10 cm|moldes de 30 × 10 cm}',s:'none',
+ing:['{235 g} de azúcar','{185 g} de aceite','{185 g} de agua','{350 g} de harina','{2} de polvos de hornear','{0.5} de bicarbonato','{0.5} de sal','{3|plátano|plátanos}','#Mezcla de harinas anotada','{175 g} de avena','{140 g} de harina floja','{35 g} de almendras'],
+st:[],notes:['Faltan la preparación, la temperatura y el tiempo de horno.','Polvos de hornear, bicarbonato y sal sin unidad (¿cucharaditas?).','Bajo esta receta hay una nota «Harina: 175 avena, 140 harina floja, 35 almendras». Suma 350 g, igual que la harina de la receta: parece una mezcla para reemplazarla.']},
+{id:'banana-bread',c:'Queques',n:'Banana bread full especiado',y:'{1|molde de 20 × 10 cm|moldes de 20 × 10 cm}',o:'180 °C · 50 min',t:[50],s:'ok',
+ing:['{2|plátano|plátanos} (+ {1} para decorar)','{100 g} de harina','{80 g} de harina integral','{2|huevo|huevos}','{90 g} de azúcar blanca','{90 g} de azúcar morena','Vainilla','{100 g} de mantequilla','{10 g} de levadura en polvo','{2 g} de sal','Mix de especias: canela, cardamomo, nuez moscada y clavo de olor','{50 g} de chocolate picado'],
+st:['Cremar la mantequilla con el azúcar por 5 minutos.','Agregar los huevos y el puré de plátano.','Agregar la harina, la levadura y la sal. Mezclar.','Pasar a un molde forrado y hornear a 180 °C por 50 minutos.'],
+notes:['La preparación no dice cuándo agregar la vainilla, las especias, el chocolate ni el plátano para decorar.']}
+];
+
+const KEY='mbm.recipes.fav.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const FR={'0.25':'¼','0.5':'½','0.75':'¾'};
+let fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem(KEY,JSON.stringify([...fav]))}catch(e){}};
+let filter='all',query='',cur=null,f=1,checks={},tEnd=0,tInt=null,actx=null,lock=null;
+
+const F=[
+['all','Todas',()=>true],
+['Cookies','Cookies',r=>r.c==='Cookies'],
+['Queques','Queques',r=>r.c==='Queques'],
+['Brownies','Brownies',r=>r.c==='Brownies'],
+['todo','Falta preparación',r=>r.s!=='ok'],
+['fav','Favoritas',r=>fav.has(r.id)]];
+
+function fq(n,u){
+  if(u==='g'||u==='ml'){const v=n>=10?Math.round(n):Math.round(n*2)/2;return String(v).replace('.',',')}
+  let w=Math.floor(n+1e-9),r=Math.round((n-w)*4)/4;
+  if(r===1){w++;r=0}
+  if(!w&&!r)return '¼';
+  return (w?String(w):'')+(r?(w?' ':'')+FR[String(r)]:'');
+}
+function qty(s,html,fac){
+  const k=fac===undefined?f:fac;
+  return s.replace(/\{([^}]+)\}/g,(m,inner)=>{
+    const p=inner.split('|'),mm=p[0].match(/^([\d.]+)\s*(.*)$/),q=+mm[1]*k,u=mm[2];
+    const word=p[1]?' '+(q<=1?p[1]:p[2]):(u?' '+u:'');
+    const num=fq(q,u);
+    return (html?'<b>'+num+'</b>':num)+word;
+  });
+}
+const kick=r=>esc(r.c)+(r.tag?' · '+esc(r.tag):'');
+const miss=r=>r.s==='cut'?'Preparación cortada':'Falta preparación';
+
+function tiles(){
+  $('tiles').innerHTML=F.map(([k,l,fn])=>`<button type="button" class="tile${k==='todo'?' warn':''}" data-f="${k}" aria-pressed="${filter===k}"><span class="v">${R.filter(fn).length}</span><span class="l">${l}</span></button>`).join('');
+}
+function list(){
+  const fl=F.find(x=>x[0]===filter),nq=norm(query.trim());
+  const rs=R.filter(r=>fl[2](r)&&(!nq||norm([r.n,r.c,r.tag||'',...r.ing].join(' ')).replace(/[{}|]/g,' ').includes(nq)));
+  $('listTitle').textContent=filter==='all'?'Todas las recetas':fl[1];
+  $('count').textContent=rs.length+(rs.length===1?' receta':' recetas');
+  $('rows').innerHTML=rs.length?rs.map(r=>`<button type="button" class="row" data-id="${r.id}" aria-current="${!!(cur&&cur.id===r.id)}"><span class="meta"><span>${kick(r)}</span>${fav.has(r.id)?'<span class="star" title="Favorita">★</span>':''}</span><span class="t">${esc(r.n)}</span><span class="bot"><span>${r.y?qty(esc(r.y),1,1):'Rendimiento sin indicar'}</span>${r.o?'<span>'+esc(r.o)+'</span>':''}${r.s!=='ok'?'<span class="badge">'+miss(r)+'</span>':''}</span></button>`).join('')
+    :`<p class="empty">${filter==='fav'&&!query?'Aún no hay favoritas. Abre una receta y toca «Marcar favorita».':'Ninguna receta coincide. Prueba otra palabra o elige «Todas».'}</p>`;
+}
+function detail(){
+  const r=cur,d=$('detail');
+  if(!r){d.innerHTML='';return}
+  const ck=checks[r.id]||(checks[r.id]=new Set());
+  let i=0;
+  const ing=r.ing.map(s=>{
+    if(s[0]==='#')return `<li class="sub">${esc(s.slice(1))}</li>`;
+    const k='i'+i++;
+    return `<li><label><input type="checkbox" data-k="${k}"${ck.has(k)?' checked':''}><span>${qty(esc(s),1)}</span></label></li>`;
+  }).join('');
+  const st=r.st.length?`<ol class="steps">${r.st.map((s,j)=>`<li><label><input type="checkbox" data-k="s${j}"${ck.has('s'+j)?' checked':''}><span>${esc(s)}</span></label></li>`).join('')}</ol>`:'';
+  const gap=r.s==='none'?'<p class="empty">El original no trae preparación, temperatura ni tiempo.</p>':r.s==='cut'?'<p class="empty">El original se corta aquí; falta el resto.</p>':'';
+  const tm=(r.t||[]).map(m=>`<button type="button" class="outline" data-t="${m}">${m} min</button>`).join('');
+  d.innerHTML=`<button type="button" class="outline back" id="back">← Todas las recetas</button>
+<div class="kicker">${kick(r)}</div>
+<h2>${esc(r.n)}</h2>
+<div class="chips"><span class="chip">${r.y?'Rinde '+qty(esc(r.y),1):'Rendimiento sin indicar'}</span>${r.o?'<span class="chip">Horno '+esc(r.o)+'</span>':''}${r.rest?'<span class="chip">'+esc(r.rest)+'</span>':''}</div>
+<div class="sec"><h3>Cantidad</h3><div class="seg" role="group" aria-label="Multiplicar la receta">${[0.5,1,2,3].map(x=>`<button type="button" data-x="${x}" aria-pressed="${f===x}">${x===0.5?'½':x}×</button>`).join('')}</div>${f!==1?'<p class="small muted">El horneado no cambia: usa más bandejas o moldes. Los pasos mantienen las cantidades de la receta base.</p>':''}</div>
+<div class="sec"><h3>Ingredientes</h3><ul class="ing">${ing}</ul></div>
+<div class="sec"><h3>Preparación</h3>${st}${gap}${tm?'<div class="btns tm"><span class="muted">Temporizador</span>'+tm+'</div>':''}</div>
+${r.notes&&r.notes.length?'<div class="sec"><h3>Para revisar</h3><ul class="notes">'+r.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div>':''}
+<div class="sec"><div class="btns"><button type="button" class="primary" id="copy">Copiar receta</button><button type="button" class="outline" id="fav" aria-pressed="${fav.has(r.id)}">${fav.has(r.id)?'★ Favorita':'☆ Marcar favorita'}</button><button type="button" class="outline" id="reset">Desmarcar todo</button></div><p class="msg" id="msg" aria-live="polite"></p></div>`;
+}
+function text(r){
+  const L=[r.n],m=[r.y?'Rinde '+qty(r.y,0):'',r.o?'Horno '+r.o:'',r.rest||''].filter(Boolean).join(' · ');
+  if(m)L.push(m);
+  L.push('','Ingredientes');
+  r.ing.forEach(s=>L.push(s[0]==='#'?s.slice(1)+':':'- '+qty(s,0)));
+  if(r.st.length){L.push('','Preparación');r.st.forEach((s,j)=>L.push((j+1)+'. '+s))}
+  return L.join('\n');
+}
+const small=()=>matchMedia('(max-width:900px)').matches;
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),r=R.find(x=>x.id===h);
+  if(r){if(!cur||cur.id!==r.id){cur=r;f=1}document.body.classList.add('open')}
+  else{document.body.classList.remove('open');if(!cur)cur=R[0]}
+  list();detail();
+  if(small())scrollTo(0,0);
+}
+function tick(){
+  const ms=tEnd-Date.now();
+  if(ms<=0){clearInterval(tInt);$('tLeft').textContent='¡Listo! Revisa el horno';$('timer').classList.add('done');$('tStop').textContent='Cerrar';beep();return}
+  const s=Math.ceil(ms/1000);
+  $('tLeft').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function beep(){
+  try{if(!actx)return;[0,.45,.9].forEach(dl=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(actx.destination);o.start(actx.currentTime+dl);o.stop(actx.currentTime+dl+.25)})}catch(e){}
+}
+function startTimer(min){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
+  tEnd=Date.now()+min*60000;
+  $('tName').textContent=cur.n+' · '+min+' min';
+  $('timer').hidden=false;$('timer').classList.remove('done');$('tStop').textContent='Detener';
+  document.body.classList.add('timing');
+  clearInterval(tInt);tick();tInt=setInterval(tick,500);
+}
+function setCook(on){
+  document.body.classList.toggle('cook',on);
+  $('cookBtn').setAttribute('aria-pressed',on);
+  $('cookBtn').textContent=on?'Salir de modo cocina':'Modo cocina';
+  if(on){if(!document.body.classList.contains('open'))location.hash=cur.id;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{lock=l}).catch(()=>{})}catch(e){}}
+  else{try{lock&&lock.release()}catch(e){}lock=null}
+  scrollTo(0,0);
+}
+
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;tiles();list()});
+$('q').addEventListener('input',e=>{query=e.target.value;list()});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.row');if(b)location.hash=b.dataset.id});
+$('detail').addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k||!cur)return;
+  const s=checks[cur.id];e.target.checked?s.add(k):s.delete(k);
+});
+$('detail').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!cur)return;
+  if(b.dataset.x){f=+b.dataset.x;detail();return}
+  if(b.dataset.t){startTimer(+b.dataset.t);return}
+  if(b.id==='back'){location.hash='recetario';return}
+  if(b.id==='reset'){checks[cur.id]=new Set();detail();return}
+  if(b.id==='fav'){fav.has(cur.id)?fav.delete(cur.id):fav.add(cur.id);saveFav();tiles();list();detail();return}
+  if(b.id==='copy'){
+    const t=text(cur);
+    const fallback=()=>{$('copyTxt').value=t;try{$('copyDlg').showModal()}catch(err){$('copyDlg').setAttribute('open','')}$('copyTxt').select()};
+    try{navigator.clipboard.writeText(t).then(()=>{$('msg').textContent='Receta copiada.'},fallback)}catch(err){fallback()}
+  }
+});
+$('copyClose').addEventListener('click',()=>{try{$('copyDlg').close()}catch(e){$('copyDlg').removeAttribute('open')}});
+$('tStop').addEventListener('click',()=>{clearInterval(tInt);$('timer').hidden=true;document.body.classList.remove('timing')});
+$('cookBtn').addEventListener('click',()=>setCook(!document.body.classList.contains('cook')));
+window.addEventListener('hashchange',route);
+
+tiles();route();
+}
+</script>
+</body>
+</html>
