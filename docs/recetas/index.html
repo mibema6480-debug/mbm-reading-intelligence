@@ -29,7 +29,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .muted{color:var(--muted)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px clamp(16px,3vw,28px);border-bottom:1px solid var(--line)}
-.brand{font:700 21px/1.1 var(--serif);letter-spacing:-.5px}
+.brand{display:flex;align-items:center;gap:14px;font:700 21px/1.1 var(--serif);letter-spacing:-.5px}
+.brand a{min-height:40px;padding:0 12px;font:600 14px/1.2 var(--sans);letter-spacing:0;color:var(--ink)}
+.brand a[hidden]{display:none}
 .wrap{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,28px) 70px}
 .hero{padding:8px 0 18px;border-bottom:2px solid var(--ink)}
 .label{color:var(--muted);font-size:14px}
@@ -111,7 +113,7 @@ dialog textarea{width:100%;margin:10px 0 14px;padding:10px;border:1px solid var(
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">MBM</div><button type="button" class="primary" id="cookBtn" aria-pressed="false">Modo cocina</button></header>
+<header class="top"><div class="brand">MBM<a class="outline" id="home" href="../" hidden>← Lectura</a></div><button type="button" class="primary" id="cookBtn" aria-pressed="false">Modo cocina</button></header>
 <main class="wrap">
   <div class="hero"><div class="label">Recetario · pastelería</div><h1>Cookies, queques y brownies</h1></div>
   <div class="tiles" id="tiles" role="group" aria-label="Filtrar recetas"></div>
@@ -322,6 +324,7 @@ $('tStop').addEventListener('click',()=>{clearInterval(tInt);$('timer').hidden=t
 $('cookBtn').addEventListener('click',()=>setCook(!document.body.classList.contains('cook')));
 window.addEventListener('hashchange',route);
 
+try{const ref=document.referrer?new URL(document.referrer):null;if(matchMedia('(display-mode: standalone)').matches||(ref&&ref.origin===location.origin&&!ref.pathname.includes('/recetas/')))$('home').hidden=false}catch(e){}
 tiles();route();
 }
 </script>

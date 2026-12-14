@@ -105,7 +105,7 @@ aside {
 aside .brand { font-family: var(--font-serif); font-size: 21px; font-weight: 700; letter-spacing: -.6px; line-height: 1.1; }
 aside .brand small, .aside-foot { display: none; }
 .nav { display: grid; gap: 5px; }
-.nav button {
+.nav button, .nav a {
   padding: 13px 12px;
   border: 0;
   border-radius: var(--radius);
@@ -113,10 +113,11 @@ aside .brand small, .aside-foot { display: none; }
   color: var(--on-dark);
   font-weight: 600;
   text-align: left;
+  text-decoration: none;
   opacity: .85;
 }
-.nav button.active, .nav button:hover { background: rgba(255, 255, 255, .14); opacity: 1; }
-.nav button span { margin-right: 11px; }
+.nav button.active, .nav button:hover, .nav a:hover { background: rgba(255, 255, 255, .14); opacity: 1; }
+.nav button span, .nav a span { margin-right: 11px; }
 
 /* ---------- Top bar ---------- */
 .topbar {
@@ -432,7 +433,7 @@ dialog .notice { font-size: 13px; }
   aside { min-height: auto; padding: 13px 18px; flex-direction: row; align-items: center; justify-content: space-between; }
   .brand { min-width: 160px; }
   .nav { display: flex; flex-wrap: wrap; }
-  .nav button { padding: 8px 10px; }
+  .nav button, .nav a { padding: 8px 10px; }
 }
 @media (max-width: 690px) {
   .topbar { align-items: flex-start; padding: 12px 17px; }
@@ -444,8 +445,8 @@ dialog .notice { font-size: 13px; }
   .metric .value { font-size: 26px; }
   .recommendations, .media-grid, .detail .controls2 { grid-template-columns: 1fr; }
   .rec { min-height: 90px; }
-  .nav button { font-size: 12px; }
-  .nav button span { display: none; }
+  .nav button, .nav a { font-size: 12px; }
+  .nav button span, .nav a span { display: none; }
   .workspace-tabs button { padding: 9px 16px; }
   dialog { padding: 18px; }
   .newsletter-bar { align-items: flex-start; }
@@ -453,7 +454,7 @@ dialog .notice { font-size: 13px; }
 @media (max-width: 435px) {
   aside { display: block; }
   .nav { gap: 3px; margin-top: 10px; }
-  .nav button { padding: 7px; font-size: 11px; }
+  .nav button, .nav a { padding: 7px; font-size: 11px; }
   .filters { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
