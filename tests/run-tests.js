@@ -225,6 +225,9 @@ async function recipes(browser, url, viewport) {
   ok((await page.locator('#detail .ing li:not(.sub)').first().innerText()).trim() === '400 g de azúcar', '2x doubles the quantities');
   ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= viewport.width, 'no sideways scroll');
   ok(!(await page.isVisible('#home')), 'no back link when opened directly (shared link)');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  ok((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(255, 241, 236)', 'recipe book stays light on a phone in dark mode');
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto(url);
   await page.waitForSelector('#articles .article', { timeout: 8000 });
   await page.click('#recipesLink');
