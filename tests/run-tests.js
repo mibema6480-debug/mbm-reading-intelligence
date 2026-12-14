@@ -18,7 +18,8 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
 function serve() {
   const server = http.createServer((req, res) => {
     const p = decodeURIComponent(req.url.split('?')[0]);
-    const file = path.join(DOCS, p === '/' ? 'index.html' : p);
+    let file = path.join(DOCS, p);
+    if (file.startsWith(DOCS) && fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); // like GitHub Pages
     if (!file.startsWith(DOCS) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
@@ -196,6 +197,34 @@ async function installableApp(browser, url) {
   await ctx.close();
 }
 
+// Recipe book (docs/recetas/): list, filters, search, scaling, no errors, no sideways scroll on phones.
+async function recipes(browser, url, viewport) {
+  console.log(`\n=== recetas · ${viewport.width}px`);
+  const ctx = await browser.newContext({ viewport });
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await page.goto(url + 'recetas/');
+  await page.waitForSelector('#rows .row', { timeout: 8000 });
+  ok((await page.locator('#rows .row').count()) === 16, 'recipe book lists 16 recipes');
+  await page.click('.tile[data-f="Cookies"]');
+  ok((await page.locator('#rows .row').count()) === 9, 'Cookies filter shows 9');
+  await page.click('.tile[data-f="all"]');
+  await page.fill('#q', 'pistacho');
+  ok((await page.locator('#rows .row').count()) === 1, 'search finds the pistachio cookies');
+  await page.fill('#q', '');
+  await page.click('#rows .row[data-id="marmoleado"]');
+  await page.waitForSelector('#detail .ing');
+  ok(/#marmoleado$/.test(page.url()), 'a recipe has its own link');
+  await page.click('#detail [data-x="2"]');
+  ok((await page.locator('#detail .ing li:not(.sub)').first().innerText()).trim() === '400 g de azúcar', '2x doubles the quantities');
+  ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= viewport.width, 'no sideways scroll');
+  ok(errors.length === 0, 'no JavaScript errors (recetas): ' + errors.join(' | '));
+  await ctx.close();
+}
+
 (async () => {
   const server = await serve();
   const url = `http://127.0.0.1:${server.address().port}/`;
@@ -204,6 +233,7 @@ async function installableApp(browser, url) {
     for (const vp of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) await suite(browser, url, 'site', vp);
     await blockedPopupFallback(browser, url);
     await installableApp(browser, url);
+    for (const vp of [{ width: 1366, height: 900 }, { width: 390, height: 844 }]) await recipes(browser, url, vp);
     if (testSingle) {
       if (!fs.existsSync(SINGLE)) throw new Error('Run: python3 tools/build_single_file.py');
       await suite(browser, 'file://' + SINGLE, 'single file', { width: 390, height: 844 });
